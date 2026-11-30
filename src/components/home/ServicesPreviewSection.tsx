@@ -6,10 +6,11 @@ function ServiceIcon({ index }: { index: number }) {
   const icons = [
     <path
       key="0"
-      d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Zm0 18a8 8 0 0 1 0-16m0 16a8 8 0 0 0 0-16m-7.5 8h15"
+      d="M8 3v3m8-3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z"
       stroke="currentColor"
       strokeWidth="1.6"
       strokeLinecap="round"
+      strokeLinejoin="round"
     />,
     <path
       key="1"
@@ -54,7 +55,7 @@ function ServiceIcon({ index }: { index: number }) {
   ];
 
   return (
-    <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#E8EEE9] text-[#79B984] transition-colors group-hover:bg-[#79B984] group-hover:text-white">
+    <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#E8EEE9] text-[#277A4B] transition-colors group-hover:bg-[#79B984] group-hover:text-white">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
         {icons[index % icons.length]}
       </svg>
@@ -64,25 +65,25 @@ function ServiceIcon({ index }: { index: number }) {
 
 export function ServicesPreviewSection() {
   return (
-    <section className="relative overflow-hidden border-b border-[#68A873] bg-[#79B984] py-8 sm:py-10 lg:py-11">
+    <section className="relative overflow-hidden border-b border-[#E8EEE9] bg-gradient-to-b from-[#79B984] via-[#CFE9D4] to-white py-8 sm:py-10 lg:py-11">
       <RevealOnScroll className="pointer-events-none absolute inset-0" delayMs={80}>
         <div
-          className="circle-breathe pointer-events-none absolute -top-24 -right-24 h-72 w-72 rotate-12 rounded-[3rem] bg-white/20"
+          className="circle-breathe pointer-events-none absolute -top-24 -right-24 h-72 w-72 rotate-12 rounded-[3rem] bg-white/25"
           aria-hidden="true"
         />
         <div
           style={{ animationDelay: "1.4s" }}
-          className="circle-breathe pointer-events-none absolute -top-10 right-8 h-52 w-52 -rotate-12 rounded-[2.5rem] bg-white/30"
+          className="circle-breathe pointer-events-none absolute -top-10 right-8 h-52 w-52 -rotate-12 rounded-[2.5rem] bg-white/35"
           aria-hidden="true"
         />
         <div
           style={{ animationDelay: "0.8s" }}
-          className="circle-breathe pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 -rotate-12 rounded-[3rem] bg-white/20"
+          className="circle-breathe pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 -rotate-12 rounded-[3rem] bg-[#79B984]/20"
           aria-hidden="true"
         />
         <div
           style={{ animationDelay: "2.1s" }}
-          className="circle-breathe pointer-events-none absolute -bottom-10 left-8 h-52 w-52 rotate-12 rounded-[2.5rem] bg-white/30"
+          className="circle-breathe pointer-events-none absolute -bottom-10 left-8 h-52 w-52 rotate-12 rounded-[2.5rem] bg-[#B9DFC1]/35"
           aria-hidden="true"
         />
       </RevealOnScroll>
@@ -109,7 +110,7 @@ export function ServicesPreviewSection() {
             >
               <Link
                 href={service.href}
-                className="group flex h-full flex-col gap-3.5 rounded-2xl bg-white p-6 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-md"
+                className="group flex h-full flex-col gap-3.5 rounded-2xl border border-[#E8EEE9] bg-white p-6 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-md"
               >
                 <ServiceIcon index={idx} />
                 <div className="space-y-2">

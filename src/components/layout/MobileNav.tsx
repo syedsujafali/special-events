@@ -36,7 +36,7 @@ export function MobileNav({ isOpen, pathname, onClose }: MobileNavProps) {
     <div
       onClick={onClose}
       aria-hidden={!isOpen}
-      className={`fixed inset-0 z-50 flex justify-end bg-[#171A18]/45 backdrop-blur-xs transition-opacity duration-350 ease-out lg:hidden ${
+      className={`fixed inset-0 z-50 flex justify-end overflow-hidden bg-[#171A18]/45 backdrop-blur-xs transition-opacity duration-350 ease-out lg:hidden ${
         isOpen ? "opacity-100" : "pointer-events-none opacity-0"
       }`}
       role="dialog"

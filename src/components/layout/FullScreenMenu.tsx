@@ -3,8 +3,8 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { SpecialEventsLogo } from "@/components/brand/SpecialEventsLogo";
+import { HOME_SERVICES } from "@/data/homeContent";
 import { PRIMARY_NAV } from "@/data/navigation";
-import { SERVICES_LIST } from "@/data/servicesContent";
 
 interface FullScreenMenuProps {
   isOpen: boolean;
@@ -46,7 +46,7 @@ export function FullScreenMenu({
       aria-modal="true"
       aria-label="Site Navigation"
     >
-      <div className="mx-auto flex h-28 w-full max-w-7xl shrink-0 items-center justify-between px-5 sm:px-8">
+      <div className="mx-auto flex h-28 w-full max-w-6xl shrink-0 items-center justify-between px-5 sm:px-8">
         <Link
           href="/"
           onClick={onClose}
@@ -66,7 +66,7 @@ export function FullScreenMenu({
         </button>
       </div>
 
-      <div className="mx-auto grid w-full max-w-7xl flex-1 items-center gap-10 overflow-y-auto px-5 py-8 sm:px-8 lg:grid-cols-12">
+      <div className="mx-auto grid w-full max-w-6xl flex-1 items-center gap-10 overflow-y-auto px-5 py-8 sm:px-8 lg:grid-cols-12">
         <nav aria-label="Full screen navigation" className="space-y-4 lg:col-span-5">
           {PRIMARY_NAV.map((item) => {
             const isServices = item.href === "/services";
@@ -82,7 +82,7 @@ export function FullScreenMenu({
                   type="button"
                   onClick={() => setServicesExpanded((prev) => !prev)}
                   aria-expanded={servicesExpanded}
-                  className={`block text-left font-[family-name:var(--font-jakarta)] text-4xl font-bold tracking-tight transition-colors sm:text-5xl lg:text-6xl ${
+                  className={`block rounded-lg text-left font-[family-name:var(--font-jakarta)] text-4xl font-bold tracking-tight transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#277A4B]/45 focus-visible:ring-offset-4 sm:text-5xl lg:text-6xl ${
                     servicesExpanded || active
                       ? "text-[#277A4B]"
                       : "text-[#171A18] hover:text-[#277A4B]"
@@ -98,7 +98,7 @@ export function FullScreenMenu({
                 key={item.href}
                 href={item.href}
                 onClick={onClose}
-                className={`block font-[family-name:var(--font-jakarta)] text-4xl font-bold tracking-tight transition-colors sm:text-5xl lg:text-6xl ${
+                className={`block rounded-lg font-[family-name:var(--font-jakarta)] text-4xl font-bold tracking-tight transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#277A4B]/45 focus-visible:ring-offset-4 sm:text-5xl lg:text-6xl ${
                   active ? "text-[#277A4B]" : "text-[#171A18] hover:text-[#277A4B]"
                 }`}
               >
@@ -128,10 +128,10 @@ export function FullScreenMenu({
             <div className="overflow-hidden">
               <div className="space-y-5 pt-2">
                 <div className="grid gap-3.5 sm:grid-cols-2">
-                  {SERVICES_LIST.map((service, idx) => (
+                  {HOME_SERVICES.map((service, idx) => (
                     <Link
-                      key={service.id}
-                      href={`/services#${service.id}`}
+                      key={service.number}
+                      href={service.href}
                       onClick={onClose}
                       style={{
                         transitionDelay: servicesExpanded ? `${idx * 45}ms` : "0ms",

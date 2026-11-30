@@ -59,7 +59,7 @@ export default function RootLayout({
     >
       <body className="flex min-h-full flex-col bg-white text-[#171A18] selection:bg-[#B9DFC1] selection:text-[#171A18]">
         <SiteHeader />
-        <main className="flex-1">{children}</main>
+        <main className="flex-1 overflow-x-clip">{children}</main>
         <SiteFooter />
       </body>
     </html>

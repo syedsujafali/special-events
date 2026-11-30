@@ -7,10 +7,29 @@ export const HERO_CONTENT = {
   primaryCta: { label: "What We Do", href: "/services" },
   secondaryCta: { label: "About", href: "/about" },
   image: {
-    src: "/images/hero-stage.jpg",
-    alt: "Audience and speakers gathered at a corporate conference venue",
+    src: "/images/hero-auditorium.jpg",
+    alt: "Wide conference auditorium with stage lighting and audience",
   },
 };
+
+export const HERO_SLIDES = [
+  {
+    src: "/images/hero-auditorium.jpg",
+    alt: "Wide conference auditorium with stage lighting and audience",
+  },
+  {
+    src: "/images/hero-business-summit.jpg",
+    alt: "Business leaders attending an industry conference summit",
+  },
+  {
+    src: "/images/hero-keynote-hall.jpg",
+    alt: "Corporate conference reception and business networking hall",
+  },
+  {
+    src: "/images/hero-corporate-summit.jpg",
+    alt: "Corporate team collaborating in a modern business meeting",
+  },
+];
 
 export interface HomeServiceItem {
   number: string;

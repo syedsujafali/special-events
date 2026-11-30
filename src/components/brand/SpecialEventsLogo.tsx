@@ -21,7 +21,6 @@ export function SpecialEventsLogo({
       alt="Special Events Channel"
       width={360}
       height={112}
-      priority
       className={`${sizeMap[size]} object-contain ${className}`}
     />
   );

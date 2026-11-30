@@ -26,32 +26,20 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
   background-color: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
-.reveal-base {
-  opacity: 0;
-  transform: translateY(16px);
-  transition:
-    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.reveal-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-@keyframes heroSlideInLeft {
+@keyframes introTitleSlideIn {
   from {
     opacity: 0;
-    transform: translateX(-36px);
+    transform: translateX(-56px);
   }
   to {
     opacity: 1;
@@ -59,8 +47,79 @@ body {
   }
 }
 
+.intro-title-slide-in {
+  animation: introTitleSlideIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes introLineSlideIn {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0%);
+  }
+}
+
+.intro-line-slide-in {
+  animation: introLineSlideIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.reveal-base {
+  opacity: 0.85;
+  transform: translateY(12px);
+  transition:
+    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes headerEnter {
+  from {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.header-enter {
+  animation: headerEnter 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes headerItemEnter {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.header-item-enter {
+  animation: headerItemEnter 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes heroSlideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .hero-slide-in {
-  animation: heroSlideInLeft 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: heroSlideInUp 0.58s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @keyframes heroLineDraw {
@@ -82,7 +141,7 @@ body {
 @keyframes heroFadeIn {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(14px);
   }
   to {
     opacity: 1;
@@ -91,14 +150,14 @@ body {
 }
 
 .hero-fade-in {
-  animation: heroFadeIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: heroFadeIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @keyframes heroTaglineReveal {
   from {
     opacity: 0;
-    transform: translateY(10px);
-    letter-spacing: 0.12em;
+    transform: translateY(14px);
+    letter-spacing: 0.11em;
   }
   to {
     opacity: 1;
@@ -108,20 +167,105 @@ body {
 }
 
 .hero-tagline-reveal {
-  animation: heroTaglineReveal 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: heroTaglineReveal 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-@keyframes heroSlowZoom {
+@keyframes heroSlideZoomOut {
   from {
-    transform: scale(1.06);
+    transform: scale(1.1);
   }
   to {
     transform: scale(1);
   }
 }
 
-.hero-bg-zoom {
-  animation: heroSlowZoom 16s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+@keyframes heroInitialFocusBloom {
+  from {
+    opacity: 0;
+    filter: blur(10px) brightness(0.85);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0px) brightness(1);
+  }
+}
+
+@keyframes heroSlideFrameExpand {
+  from {
+    opacity: 0.25;
+    filter: blur(6px);
+    clip-path: inset(20% 24% round 36px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0px);
+    clip-path: inset(0% 0% round 0px);
+  }
+}
+
+@keyframes heroSlideHorizonOpen {
+  from {
+    opacity: 0.3;
+    filter: blur(8px) brightness(1.15);
+    clip-path: inset(49% 0 49% 0);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0px) brightness(1);
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes heroSlideIris {
+  from {
+    opacity: 0.4;
+    clip-path: circle(0% at 50% 50%);
+  }
+  to {
+    opacity: 1;
+    clip-path: circle(85% at 50% 50%);
+  }
+}
+
+@keyframes heroSlideCornerReveal {
+  from {
+    opacity: 0.35;
+    clip-path: inset(0 100% 100% 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+.hero-slide-initial {
+  animation:
+    heroInitialFocusBloom 0.85s cubic-bezier(0.22, 1, 0.36, 1) both,
+    heroSlideZoomOut 3.6s ease-out both;
+}
+
+.hero-slide-anim-0 {
+  animation:
+    heroSlideFrameExpand 1s cubic-bezier(0.22, 1, 0.36, 1) both,
+    heroSlideZoomOut 3.6s ease-out both;
+}
+
+.hero-slide-anim-1 {
+  animation:
+    heroSlideHorizonOpen 0.95s cubic-bezier(0.22, 1, 0.36, 1) both,
+    heroSlideZoomOut 3.6s ease-out both;
+}
+
+.hero-slide-anim-2 {
+  animation:
+    heroSlideIris 0.95s cubic-bezier(0.22, 1, 0.36, 1) both,
+    heroSlideZoomOut 3.6s ease-out both;
+}
+
+.hero-slide-anim-3 {
+  animation:
+    heroSlideCornerReveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) both,
+    heroSlideZoomOut 3.6s ease-out both;
 }
 
 @keyframes circlePulse {
@@ -147,14 +291,21 @@ body {
     transition: none;
   }
 
+  .header-enter,
+  .header-item-enter,
   .hero-slide-in,
   .hero-line-draw,
   .hero-tagline-reveal,
   .hero-fade-in,
-  .hero-bg-zoom,
+  .hero-slide-initial,
+  .hero-slide-anim-0,
+  .hero-slide-anim-1,
+  .hero-slide-anim-2,
+  .hero-slide-anim-3,
   .circle-breathe {
     animation: none;
     opacity: 1;
     transform: none;
+    clip-path: none;
   }
 }

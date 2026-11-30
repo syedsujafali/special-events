@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 
 export function useScrollReveal<T extends HTMLElement = HTMLDivElement>(
-  threshold = 0.12
+  threshold = 0.05
 ) {
   const ref = useRef<T | null>(null);
   const [isVisible, setIsVisible] = useState(
@@ -21,7 +21,7 @@ export function useScrollReveal<T extends HTMLElement = HTMLDivElement>(
           observer.unobserve(element);
         }
       },
-      { threshold, rootMargin: "0px 0px -32px 0px" }
+      { threshold, rootMargin: "0px 0px 80px 0px" }
     );
 
     observer.observe(element);
