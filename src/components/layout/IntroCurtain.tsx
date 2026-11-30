@@ -1,86 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { HERO_CONTENT } from "@/data/homeContent";
+import { useEffect, useState } from "react";
 
 type CurtainStage = "init" | "text" | "cut" | "crack" | "split" | "done";
 
-function CurtainTitleLayer({
-  anchor,
-  splitY,
-  showTitle,
-  welcomeRef,
-  channelRef,
-}: {
-  anchor: "top" | "bottom";
-  splitY: string;
-  showTitle: boolean;
-  welcomeRef?: React.RefObject<HTMLSpanElement | null>;
-  channelRef?: React.RefObject<HTMLSpanElement | null>;
-}) {
-  return (
-    <div
-      style={{ top: anchor === "top" ? 0 : `calc(-1 * ${splitY})` }}
-      className="absolute inset-x-0 flex h-dvh w-full items-center justify-center pt-24"
-    >
-      <div
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,rgba(121,185,132,0.14),transparent_60%)]"
-        aria-hidden="true"
-      />
-      <div className="relative mx-auto w-full max-w-5xl px-5 py-16 text-center sm:px-8 lg:py-24">
-        <div className="mx-auto space-y-8">
-          <div className="font-[family-name:var(--font-jakarta)] leading-[1.15] tracking-[0.02em] text-white">
-            <span ref={welcomeRef} className="block">
-              <span
-                className={`block text-3xl leading-snug font-medium tracking-[0.04em] text-white sm:text-4xl lg:text-[3.1rem] ${
-                  anchor === "top"
-                    ? showTitle
-                      ? "intro-title-slide-in"
-                      : "opacity-0"
-                    : "invisible"
-                }`}
-              >
-                Welcome to the
-              </span>
-            </span>
-            <span ref={channelRef} className="mt-3 block">
-              <span
-                style={{ animationDelay: "70ms" }}
-                className={`block text-4xl leading-[1.15] font-bold tracking-[0.02em] text-white sm:text-6xl lg:text-[4.5rem] ${
-                  anchor === "bottom"
-                    ? showTitle
-                      ? "intro-title-slide-in"
-                      : "opacity-0"
-                    : "invisible"
-                }`}
-              >
-                Special Events Channel
-              </span>
-            </span>
-            <span className="invisible mt-5 block font-[family-name:var(--font-jakarta)] text-2xl leading-tight font-bold tracking-[0.06em] uppercase sm:text-4xl lg:text-[2.85rem]">
-              {HERO_CONTENT.tagline}
-            </span>
-          </div>
-
-          <div className="invisible flex flex-wrap items-center justify-center gap-4 pt-2">
-            <span className="inline-flex px-7 py-3.5 text-sm font-semibold">
-              {HERO_CONTENT.primaryCta.label}
-            </span>
-            <span className="inline-flex px-7 py-3.5 text-sm font-semibold">
-              {HERO_CONTENT.secondaryCta.label}
-            </span>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 export function IntroCurtain() {
   const [stage, setStage] = useState<CurtainStage>("init");
-  const [splitY, setSplitY] = useState<string>("42%");
-  const welcomeRef = useRef<HTMLSpanElement | null>(null);
-  const channelRef = useRef<HTMLSpanElement | null>(null);
 
   useEffect(() => {
     try {
@@ -90,14 +15,6 @@ export function IntroCurtain() {
       }
     } catch {
       // Proceed with default animation if matchMedia is unavailable.
-    }
-
-    if (welcomeRef.current && channelRef.current) {
-      const welcomeRect = welcomeRef.current.getBoundingClientRect();
-      const channelRect = channelRef.current.getBoundingClientRect();
-      if (welcomeRect.height > 0 && channelRect.height > 0) {
-        setSplitY(`${Math.round((welcomeRect.bottom + channelRect.top) / 2)}px`);
-      }
     }
 
     const rafId = window.requestAnimationFrame(() => {
@@ -159,26 +76,39 @@ export function IntroCurtain() {
       }`}
     >
       <div
-        style={{ height: splitY }}
-        className={`absolute inset-x-0 top-0 overflow-hidden bg-[#0B0D0C] transition-transform ${topTransformClass}`}
+        className={`absolute inset-x-0 top-0 flex h-[44%] items-end justify-center overflow-hidden bg-[#0B0D0C] px-5 pb-2.5 text-center transition-transform sm:px-8 ${topTransformClass}`}
       >
-        <CurtainTitleLayer
-          anchor="top"
-          splitY={splitY}
-          showTitle={showTitle}
-          welcomeRef={welcomeRef}
-          channelRef={channelRef}
+        <div
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_95%,rgba(121,185,132,0.14),transparent_65%)]"
+          aria-hidden="true"
         />
+        <span
+          className={`relative block font-[family-name:var(--font-jakarta)] text-3xl leading-snug font-medium tracking-[0.04em] text-white sm:text-4xl lg:text-[3.1rem] ${
+            showTitle ? "intro-title-slide-in" : "opacity-0"
+          }`}
+        >
+          Welcome to the
+        </span>
         {showEdges && (
           <div className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-[#79B984]/80 shadow-[0_0_10px_rgba(121,185,132,0.85)]" />
         )}
       </div>
 
       <div
-        style={{ top: splitY }}
-        className={`absolute inset-x-0 bottom-0 overflow-hidden bg-[#0B0D0C] transition-transform ${bottomTransformClass}`}
+        className={`absolute inset-x-0 top-[44%] bottom-0 flex items-start justify-center overflow-hidden bg-[#0B0D0C] px-5 pt-2.5 text-center transition-transform sm:px-8 ${bottomTransformClass}`}
       >
-        <CurtainTitleLayer anchor="bottom" splitY={splitY} showTitle={showTitle} />
+        <div
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_5%,rgba(121,185,132,0.14),transparent_65%)]"
+          aria-hidden="true"
+        />
+        <span
+          style={{ animationDelay: "70ms" }}
+          className={`relative block max-w-5xl font-[family-name:var(--font-jakarta)] text-4xl leading-[1.15] font-bold tracking-[0.02em] text-white sm:text-6xl lg:text-[4.5rem] ${
+            showTitle ? "intro-title-slide-in" : "opacity-0"
+          }`}
+        >
+          Special Events Channel
+        </span>
         {showEdges && (
           <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-[#79B984]/80 shadow-[0_0_10px_rgba(121,185,132,0.85)]" />
         )}
@@ -186,8 +116,7 @@ export function IntroCurtain() {
 
       {showLine && (
         <div
-          style={{ top: splitY }}
-          className={`pointer-events-none absolute inset-x-0 z-20 -translate-y-1/2 overflow-x-hidden py-6 transition-opacity duration-120 ease-out ${
+          className={`pointer-events-none absolute inset-x-0 top-[44%] z-20 -translate-y-1/2 overflow-x-hidden py-6 transition-opacity duration-120 ease-out ${
             isCracking ? "opacity-0" : "opacity-100"
           }`}
         >
