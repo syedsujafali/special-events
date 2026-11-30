@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { HERO_CONTENT, HERO_SLIDES } from "@/data/homeContent";
 
@@ -92,24 +91,6 @@ export function HeroSection() {
               {HERO_CONTENT.tagline}
             </span>
           </h1>
-
-          <div
-            style={{ animationDelay: "620ms" }}
-            className="hero-fade-in flex flex-wrap items-center justify-center gap-4 pt-2"
-          >
-            <Link
-              href={HERO_CONTENT.primaryCta.href}
-              className="inline-flex items-center justify-center rounded-full bg-[#79B984] px-7 py-3.5 text-sm font-semibold text-[#171A18] shadow-lg shadow-[#171A18]/25 transition-colors hover:bg-[#B9DFC1]"
-            >
-              {HERO_CONTENT.primaryCta.label}
-            </Link>
-            <Link
-              href={HERO_CONTENT.secondaryCta.href}
-              className="inline-flex items-center justify-center rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-[#171A18] shadow-lg shadow-[#171A18]/25 transition-colors hover:bg-[#F6F8F5]"
-            >
-              {HERO_CONTENT.secondaryCta.label}
-            </Link>
-          </div>
         </div>
       </div>
 
